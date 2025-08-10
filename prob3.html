@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS variables for theming */
+        :root {
+            /* Light Theme Colors (slightly adjusted) */
+            --header-bg-light: #60B864; /* Slightly lighter Green */
+            --sidebar-bg-light: #F5F5F5; /* Slightly lighter Gray */
+            --main-bg-light: #FAFAFA; /* Very subtle off-white */
+            --footer-bg-light: #60B864; /* Slightly lighter Green */
+            --text-color-light: #2A2A2A; /* Slightly darker Gray */
+            --link-color-light: #7A1CDA; /* Slightly lighter Purple */
+            --border-color-light: #D4D4D4; /* Slightly lighter Gray */
+
+            /* Dark Theme Colors (slightly adjusted) */
+            --header-bg-dark: #2A2A2A; /* Slightly darker Gray */
+            --sidebar-bg-dark: #1C1C1C; /* Slightly darker Gray */
+            --main-bg-dark: #151515; /* Slightly darker Blackish */
+            --footer-bg-dark: #2A2A2A; /* Slightly darker Gray */
+            --text-color-dark: #F5F5F5; /* Very subtle off-white */
+            --link-color-dark: #A075E0; /* Slightly darker Light Purple */
+            --border-color-dark: #4A4A4A; /* Slightly darker Medium Gray */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-rows: auto 1fr auto; /* Header, Main content (takes remaining space), Footer */
+            grid-template-columns: 200px 1fr; /* Sidebar, Main content */
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Light Theme Styles */
+        body.light-theme {
+            background-color: var(--main-bg-light);
+            color: var(--text-color-light);
+        }
+
+        body.light-theme .header {
+            background-color: var(--header-bg-light);
+            color: white;
+        }
+
+        body.light-theme .sidebar {
+            background-color: var(--sidebar-bg-light);
+            color: var(--text-color-light);
+            border-right: 1px solid var(--border-color-light);
+        }
+
+        body.light-theme .sidebar a {
+            color: var(--link-color-light);
+        }
+
+        body.light-theme .main-content {
+            background-color: var(--main-bg-light);
+            color: var(--text-color-light);
+        }
+
+        body.light-theme .footer {
+            background-color: var(--footer-bg-light);
+            color: white;
+        }
+
+        /* Dark Theme Styles */
+        body.dark-theme {
+            background-color: var(--main-bg-dark);
+            color: var(--text-color-dark);
+        }
+
+        body.dark-theme .header {
+            background-color: var(--header-bg-dark);
+            color: white;
+        }
+
+        body.dark-theme .sidebar {
+            background-color: var(--sidebar-bg-dark);
+            color: var(--text-color-dark);
+            border-right: 1px solid var(--border-color-dark);
+        }
+
+        body.dark-theme .sidebar a {
+            color: var(--link-color-dark);
+        }
+
+        body.dark-theme .main-content {
+            background-color: var(--main-bg-dark);
+            color: var(--text-color-dark);
+        }
+
+        body.dark-theme .footer {
+            background-color: var(--footer-bg-dark);
+            color: white;
+        }
+
+        /* Grid Area Definitions */
+        .header {
+            grid-area: header;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0.5rem; /* Rounded corners */
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            padding: 1rem;
+            border-radius: 0.5rem; /* Rounded corners */
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            grid-area: main;
+            padding: 1.5rem;
+            border-radius: 0.5rem; /* Rounded corners */
+        }
+
+        .footer {
+            grid-area: footer;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 0.5rem; /* Rounded corners */
+        }
+
+        /* Theme Toggle Styling */
+        .theme-switch {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+                grid-template-rows: auto auto 1fr auto;
+                grid-template-columns: 1fr; /* Single column */
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color-light); /* Add border bottom for mobile */
+            }
+            body.dark-theme .sidebar {
+                border-bottom: 1px solid var(--border-color-dark);
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="header shadow-md">
+        <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+        <div class="theme-switch">
+            <input type="checkbox" id="themeToggle" class="form-checkbox h-5 w-5 text-green-600 rounded">
+            <label for="themeToggle" class="text-white">Dark Mode</label>
+        </div>
+    </header>
+
+    <aside class="sidebar shadow-sm">
+        <nav>
+            <ul>
+                <li><a href="#" class="block py-2 px-4 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Home</a></li>
+                <li><a href="#" class="block py-2 px-4 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Users</a></li>
+                <li><a href="#" class="block py-2 px-4 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Welcome, Admin!</h2>
+        <p>This is the main content area. Add charts, tables, or reports here.</p>
+        <!-- Placeholder for data visualization, reports, or welcome messages -->
+    </main>
+
+    <footer class="footer shadow-md">
+        <p>&copy; 2025 Admin Panel</p>
+    </footer>
+
+    <script>
+        // Get the theme toggle checkbox and the body element
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Function to set the theme
+        function setTheme(isDarkMode) {
+            if (isDarkMode) {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark'); // Save theme preference
+            } else {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light'); // Save theme preference
+            }
+        }
+
+        // Check for saved theme preference on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                themeToggle.checked = true;
+                setTheme(true);
+            } else {
+                themeToggle.checked = false;
+                setTheme(false);
+            }
+        });
+
+        // Add event listener to the theme toggle checkbox
+        themeToggle.addEventListener('change', () => {
+            setTheme(themeToggle.checked);
+        });
+    </script>
+</body>
+</html>
